@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_intro_videos",
+  "info": {
+    "displayName": "IntroVideo",
+    "icon": "television"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "blocks"
+    },
+    "video": {
+      "type": "component",
+      "component": "shared.video",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

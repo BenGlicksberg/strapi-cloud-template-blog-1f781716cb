@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff;
+  --foreground: #000;
+  --muted: #5d5c66;
+  --muted-dark: #a2a1b2;
+  --primary-dark: #0d111f;
+  --primary: #0d008c;
+  --primary-light: #ebf1f7;
+  --foreground-light: #d6e2e8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-foreground-light: var(--foreground-light);
+
+  /* section title */
+  --text-h1: 4.5rem; /* 72px */
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h1--font-weight: 600;
+
+  /* hero title */
+  --text-h2: 2.875rem; /* 46px */
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h2--font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .text-h1 {
+    font-size: 40px;
+  }
+}
+
+@layer base {
+  html {
+    /* font-size: clamp(1rem, 0.29843rem + 0.93825vw, 1.75rem); */
+    font-size: 16px;
+    @apply antialiased;
+  }
+
+  @media (min-width: 1500px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility container {
+  @apply mx-auto w-full max-w-none px-4 md:px-6 lg:px-8 2xl:px-12;
+}
+
+a:not([class]) {
+  position: relative;
+
+  &:before {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    transform: scaleX(1);
+    transform-origin: right center;
+    transition-property: transform;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out;
+  }
+
+  &:hover {
+    &:before {
+      transform: scale(0);
+    }
+  }
+}

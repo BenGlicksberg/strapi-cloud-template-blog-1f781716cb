@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_highlights",
+  "info": {
+    "displayName": "Highlights",
+    "icon": "command"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "blocks"
+    },
+    "cards": {
+      "type": "component",
+      "component": "shared.card",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

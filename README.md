@@ -1,61 +1,112 @@
-# 🚀 Getting started with Strapi
+# Glicksberg Lab
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+This is a monorepo containing a Next.js web application and a Strapi CMS, configured with Turbo and pnpm workspaces.
 
-### `develop`
+## 🏗️ Architecture
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
+The monorepo consists of two main applications:
 
-```
-npm run develop
-# or
-yarn develop
-```
+- **`apps/web`** - Next.js 15 frontend application with TypeScript and Tailwind CSS
+- **`apps/cms`** - Strapi v5 headless CMS with PostgreSQL database
 
-### `start`
+## 🛠️ Technology Stack
 
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
+- **Package Manager**: pnpm 9.12.1
+- **Build System**: Turbo 2.5.4
+- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS
+- **CMS**: Strapi v5, PostgreSQL
+- **Development**: Docker Compose for database
 
-```
-npm run start
-# or
-yarn start
-```
-
-### `build`
-
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
+## 📁 Project Structure
 
 ```
-npm run build
-# or
-yarn build
+glicksberg/
+├── apps/
+│   ├── web/          # Next.js frontend application
+│   └── cms/          # Strapi CMS application
+├── package.json       # Root package.json with workspace scripts
+├── turbo.json         # Turbo build configuration
+└── pnpm-workspace.yaml # pnpm workspace configuration
 ```
 
-## ⚙️ Deployment
+## 🚀 Getting Started
 
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+### Prerequisites
 
+- Node.js 18+
+- pnpm 9.12.1+
+- Docker and Docker Compose
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/BenGlicksberg/GlicksbergLabWebsite.git
+   cd GlicksbergLabWebsite
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pnpm install
+   ```
+
+3. **Set up environment variables**
+
+   Create `.env` files in both `apps/web` and `apps/cms` directories with the required environment variables.
+
+### Development
+
+#### Start all applications
+
+```bash
+pnpm dev
 ```
-yarn strapi deploy
+
+#### Start specific applications
+
+```bash
+# Frontend only
+pnpm web:dev
+
+# CMS only
+pnpm cms:dev
 ```
 
-## 📚 Learn more
+#### Build applications
 
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
+```bash
+# Build all
+pnpm build
 
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
+# Build specific app
+pnpm web:build
+pnpm cms:build
+```
 
-## ✨ Community
+When running the development servers, you can access each application at:
 
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
+- **web**: [http://localhost:3000](http://localhost:3000)
+- **cms**: [http://localhost:1337](http://localhost:1337)
 
----
+## Pull data from remote database
 
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+This will pull data and assets from the remote instance to your local instance. You must be sure the database schema is synced between both instances.
+
+It will prompt for the transfer token, which you need to retrieve from `apps/cms/.env` (`STRAPI_TRANSFER_TOKEN`).
+
+> [!CAUTION]
+> This will override all your local content data.
+
+```bash
+cd apps/cms
+npm run strapi transfer -- --from https://jubilant-rhythm-b3c4030ce3.strapiapp.com/admin
+```
+
+## 📚 Additional Resources
+
+- [Turbo Documentation](https://turbo.build/repo/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Strapi Documentation](https://docs.strapi.io/)
+- [pnpm Workspaces](https://pnpm.io/workspaces)
